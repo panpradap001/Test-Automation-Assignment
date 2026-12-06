@@ -1,0 +1,22 @@
+.vscode/ 
+
+# Personal interview notes (local only)
+**/INTERVIEW_NOTES.md
+
+# Test documentation kept local only
+04_Mobile_Minimal_Todo/*.md
+__pycache__/
+*.pyc
+
+# Jenkins local run output
+05_Jenkins_Pipeline/results/
+.DS_Store
+
+# Robot output is kept only in results/ folders (ignore runs without -d results)
+**/output.xml
+**/log.html
+**/report.html
+!**/results/output.xml
+!**/results/log.html
+!**/results/report.html
+selenium-screenshot-*.png
