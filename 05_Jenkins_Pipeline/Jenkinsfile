@@ -1,0 +1,54 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        GIT_REPO   = 'https://github.com/panpradap001/Test-Automation-Assignment.git'
+        GIT_BRANCH = 'master'
+    }
+
+    stages {
+        stage('Checkout Code From Git') {
+            steps {
+                deleteDir()
+                git branch: "${GIT_BRANCH}", url: "${GIT_REPO}"
+            }
+        }
+
+        stage('Run Test Automate') {
+            steps {
+                // Robot's exit code is saved to results/robot_rc.txt inside the image,
+                // so failing tests do not stop the pipeline before results are published.
+                dir('05_Jenkins_Pipeline') {
+                    sh """
+                        docker build \
+                            --target robot_report \
+                            --output type=local,dest=../results \
+                            --build-arg CACHE_BUST=${env.BUILD_NUMBER} \
+                            .
+                    """
+                }
+                echo "Failed tests: ${readFile('results/robot_rc.txt').trim()}"
+            }
+        }
+
+        stage('Send Result To Jenkins') {
+            steps {
+                // Robot Framework plugin: report/log links, trend graph and build status
+                robot(outputPath: 'results',
+                      outputFileName: 'output.xml',
+                      reportFileName: 'report.html',
+                      logFileName: 'log.html',
+                      passThreshold: 100.0,
+                      unstableThreshold: 80.0)
+                junit allowEmptyResults: true, testResults: 'results/xunit.xml'
+                archiveArtifacts artifacts: 'results/**', allowEmptyArchive: true
+            }
+        }
+    }
+}

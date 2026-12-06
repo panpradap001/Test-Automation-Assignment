@@ -1,0 +1,9 @@
+results/
+.git/
+.env
+*.md
+Jenkinsfile
+run-local.sh
+jenkins/
+docker-compose.yml
+**/__pycache__

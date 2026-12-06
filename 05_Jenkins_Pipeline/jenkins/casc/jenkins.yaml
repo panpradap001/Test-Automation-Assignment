@@ -1,0 +1,30 @@
+jenkins:
+  systemMessage: "Robot Framework on Jenkins (Docker)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
+jobs:
+  # Pipeline job created on startup from the mounted Jenkinsfile.
+  # After editing the Jenkinsfile run: docker compose restart jenkins
+  - script: |
+      pipelineJob('robot-tests') {
+        description('Run Robot Framework tests and publish the report')
+        definition {
+          cps {
+            script(new File('/robot-project/Jenkinsfile').text)
+            sandbox(true)
+          }
+        }
+      }

@@ -1,0 +1,26 @@
+services:
+  jenkins:
+    build:
+      context: ./jenkins
+      args:
+        JENKINS_IMAGE: ${JENKINS_IMAGE:-jenkins/jenkins:lts-jdk21}
+        DOCKER_CLI_IMAGE: ${DOCKER_CLI_IMAGE:-docker:27-cli}
+    container_name: jenkins-robot
+    ports:
+      - "8080:8080"
+    # root so Jenkins can use the host Docker socket (local use only)
+    user: root
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      # This folder (tests + Jenkinsfile), read-only inside Jenkins
+      - ./:/robot-project:ro
+
+volumes:
+  jenkins_home:
+    # Fixed name so Jenkins keeps the same data/settings/look no matter which folder starts it
+    # (created automatically if it does not exist yet)
+    name: robotframeworkruninjenkins_jenkins_home
