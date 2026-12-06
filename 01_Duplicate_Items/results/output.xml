@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.4 on win32)" generated="2026-12-06T14:15:36.833337" rpa="false" schemaversion="5">
+<suite id="s1" name="Testscript" source="C:\Users\Parn\Test-Automation-Assignment\01_Duplicate_Items\testscript">
+<suite id="s1-s1" name="Case1" source="C:\Users\Parn\Test-Automation-Assignment\01_Duplicate_Items\testscript\case1.robot">
+<test id="s1-s1-t1" name="Find Duplicate Items From List A And List B" line="21">
+<kw name="Find Duplicate Items">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-06T14:15:36.901969" level="INFO">${duplicates} = []</msg>
+<var>${duplicates}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.900939" elapsed="0.001030"/>
+</kw>
+<for flavor="IN">
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+</if>
+<var name="${item}">1</var>
+<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+</if>
+<var name="${item}">2</var>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+</if>
+<var name="${item}">3</var>
+<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</if>
+<var name="${item}">5</var>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</if>
+<var name="${item}">6</var>
+<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</if>
+<var name="${item}">8</var>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="$item in $list_b">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</if>
+<var name="${item}">9</var>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</iter>
+<var>${item}</var>
+<value>@{list_a}</value>
+<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.002559"/>
+</for>
+<return>
+<value>${duplicates}</value>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-06T14:15:36.904528" level="INFO">${duplicates} = [1, 2, 3, 5, 6]</msg>
+<var>${duplicates}</var>
+<arg>${LIST_A}</arg>
+<arg>${LIST_B}</arg>
+<doc>Returns a new list with every item of list A that also exists in list B.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.899704" elapsed="0.004824"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\nDuplicate items: ${duplicates}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${EXPECTED}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000998"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:15:36.899704" elapsed="0.005822"/>
+</test>
+<doc>Q1: Check duplicate items from List A and List B and append them to a new list.</doc>
+<status status="PASS" start="2026-12-06T14:15:36.888141" elapsed="0.017385"/>
+</suite>
+<status status="PASS" start="2026-12-06T14:15:36.835356" elapsed="0.070170"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testscript" id="s1" pass="1" fail="0" skip="0">Testscript</stat>
+<stat name="Case1" id="s1-s1" pass="1" fail="0" skip="0">Testscript.Case1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
