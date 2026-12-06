@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.4 on win32)" generated="2026-12-06T14:16:00.290643" rpa="false" schemaversion="5">
+<suite id="s1" name="Testscript" source="C:\Users\Parn\Test-Automation-Assignment\03_Rest_API_Automation\testscript">
+<suite id="s1-s1" name="Case3" source="C:\Users\Parn\Test-Automation-Assignment\03_Rest_API_Automation\testscript\case3.robot">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2026-12-06T14:16:00.510301" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-06T14:16:00.510301" elapsed="0.000000"/>
+</kw>
+<test id="s1-s1-t1" name="Get User Profile Success" line="11">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-06T14:16:01.129990" level="INFO">GET Request : url=https://reqres.in/api/users/12 
+ path_url=/api/users/12 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-06T14:16:01.129990" level="INFO">GET Response : url=https://reqres.in/api/users/12 
+ status=200, reason=OK 
+ headers={'Date': 'Sun, 06 Dec 2026 07:16:01 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset', 'Cache-Control': 'public, max-age=30', 'Cdn-Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'cross-origin', 'Etag': 'W/"382-XRjs7icdCHdi8zE3rE8Row9biW0"', 'Link': '&lt;https://reqres.in/openapi.json&gt;; rel="service-desc", &lt;https://reqres.in/docs&gt;; rel="service-doc"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '19', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=tKnvFcVgoXjg9IR33WGgmTnmhi2g%2Ba54e%2F%2FXJmEbRoM%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1796541361"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=tKnvFcVgoXjg9IR33WGgmTnmhi2g%2Ba54e%2F%2FXJmEbRoM%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1796541361"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '40', 'X-Ratelimit-Remaining': '35', 'X-Ratelimit-Reset': '1796601600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Create your own backend with persistent data - app.reqres.in/dashboard', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': 'cae7c58d-f410-d128-8ab0-3f13f4af58d9', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'BYPASS', 'Content-Encoding': 'gzip', 'CF-RAY': 'a65980b4e96b1ec7-BKK'} 
+ body={"data":{"id":12,"email":"rachel.howell@reqres.in","first_name":"Rachel","last_name":"Howell","avatar":"https://reqres.in/img/faces/12-image.jpg"},"support":{"url":"https://reqres.in/go/clerk","text":"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.","sponsored_by":"Clerk"},"_meta":{"powered_by":"ReqRes","docs_url":"https://reqres.in/docs","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://reqres.in/docs#example-app","variant":"key_v1","message":"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.","cta":{"label":"Get a free key","url":"https://app.reqres.in/?utm_source=reqres_api&amp;utm_medium=json&amp;utm_campaign=demo_meta_key"},"context":"keyless_success"}} 
+ </msg>
+<msg time="2026-12-06T14:16:01.129990" level="INFO">C:\Users\Parn\AppData\Roaming\Python\Python312\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-06T14:16:01.130995" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users/12</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-06T14:16:00.510301" elapsed="0.620694"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.130995" elapsed="0.000998"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-06T14:16:01.134514" level="INFO">${data} = {'id': 12, 'email': 'rachel.howell@reqres.in', 'first_name': 'Rachel', 'last_name': 'Howell', 'avatar': 'https://reqres.in/img/faces/12-image.jpg'}</msg>
+<var>${data}</var>
+<arg>${response.json()}[data]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.132499" elapsed="0.002015"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T14:16:01.136028" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${data}[id]</arg>
+<arg>12</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.134514" elapsed="0.001514"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${data}[email]</arg>
+<arg>rachel.howell@reqres.in</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.136028" elapsed="0.001014"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${data}[first_name]</arg>
+<arg>Rachel</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.137042" elapsed="0.000996"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${data}[last_name]</arg>
+<arg>Howell</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.138038" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${data}[avatar]</arg>
+<arg>https://reqres.in/img/faces/12-image.jpg</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.138038" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:00.510301" elapsed="0.628736"/>
+</test>
+<test id="s1-s1-t2" name="Get User Profile But User Not Found" line="21">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-06T14:16:01.610397" level="INFO">GET Request : url=https://reqres.in/api/users/1234 
+ path_url=/api/users/1234 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-06T14:16:01.611910" level="INFO">GET Response : url=https://reqres.in/api/users/1234 
+ status=404, reason=Not Found 
+ headers={'Date': 'Sun, 06 Dec 2026 07:16:02 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '2', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'cross-origin', 'Etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'Link': '&lt;https://reqres.in/openapi.json&gt;; rel="service-desc", &lt;https://reqres.in/docs&gt;; rel="service-doc"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '19', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SjDG%2BxZv%2FxvF5SQdTAiLLUS9iaGdNCsgutiOULgy9B0%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1796541362"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=SjDG%2BxZv%2FxvF5SQdTAiLLUS9iaGdNCsgutiOULgy9B0%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1796541362"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '40', 'X-Ratelimit-Remaining': '34', 'X-Ratelimit-Reset': '1796601600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Generate a complete backend from a description - app.reqres.in/dashboard', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': '43daf11b-fd3e-34f4-9607-e8df8a26eb33', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'BYPASS', 'CF-RAY': 'a65980b81a1d1ec7-BKK'} 
+ body={} 
+ </msg>
+<msg time="2026-12-06T14:16:01.611910" level="INFO">C:\Users\Parn\AppData\Roaming\Python\Python312\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-06T14:16:01.611910" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users/1234</arg>
+<arg>expected_status=404</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.140037" elapsed="0.471873"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-12-06T14:16:01.612926" level="INFO">Length is 0.</msg>
+<arg>${response.json()}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-12-06T14:16:01.611910" elapsed="0.001016"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:01.139037" elapsed="0.474889"/>
+</test>
+<status status="PASS" start="2026-12-06T14:16:00.341824" elapsed="1.272102"/>
+</suite>
+<status status="PASS" start="2026-12-06T14:16:00.292150" elapsed="1.321776"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testscript" id="s1" pass="2" fail="0" skip="0">Testscript</stat>
+<stat name="Case3" id="s1-s1" pass="2" fail="0" skip="0">Testscript.Case3</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
