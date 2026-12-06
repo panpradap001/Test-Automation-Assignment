@@ -7,7 +7,9 @@
 import calendar
 import datetime
 import math
+import time
 
+from robot.api import logger
 from robot.libraries.BuiltIn import BuiltIn
 from selenium.webdriver.common.actions import interaction
 from selenium.webdriver.common.actions.action_builder import ActionBuilder
@@ -39,21 +41,70 @@ class MobileHelper:
         actions.perform()
 
     def tap_time_dial(self, dial_locator_id, value, unit):
-        """Taps `value` on the radial clock. `unit` is `hour` (1-12) or `minute` (0-59).
+        """Selects `value` on the radial clock. `unit` is `hour` (1-12) or `minute` (0-59).
 
         12 o'clock is at the top; each hour is 30 degrees and each minute 6 degrees clockwise.
         The dial element also contains the AM/PM row below the clock, so the clock circle is the
         square at the top of the element (centre = top + width/2), not the centre of the element.
+        Hours are tapped. Minutes are selected by a short drag that ends on the value, because a
+        plain tap snaps to the nearest multiple of 5 (00, 05, 10, ...).
         """
         el = self._driver.find_element("id", dial_locator_id)
         r = el.rect
         cx, cy = r["x"] + r["width"] / 2, r["y"] + r["width"] / 2
         radius = r["width"] * 0.33
         value = int(value)
-        degrees = (value % 12) * 30 if unit == "hour" else value * 6
-        angle = math.radians(degrees)
-        x, y = cx + radius * math.sin(angle), cy - radius * math.cos(angle)
-        self._driver.execute_script("mobile: clickGesture", {"x": int(x), "y": int(y)})
+
+        def point(degrees):
+            angle = math.radians(degrees)
+            return int(cx + radius * math.sin(angle)), int(cy - radius * math.cos(angle))
+
+        if unit == "hour":
+            x, y = point((value % 12) * 30)
+            self._driver.execute_script("mobile: clickGesture", {"x": x, "y": y})
+            return
+        self._drag_dial_to(point, value * 6)
+
+    def _drag_dial_to(self, point, degrees):
+        """Short clockwise drag along the dial that ends exactly at `degrees`."""
+        finger = PointerInput(interaction.POINTER_TOUCH, "finger")
+        actions = ActionBuilder(self._driver, mouse=finger)
+        actions.pointer_action.move_to_location(*point(degrees - 12))
+        actions.pointer_action.pointer_down()
+        for step in range(1, 7):
+            actions.pointer_action.move_to_location(*point(degrees - 12 + 2 * step))
+            actions.pointer_action.pause(0.05)
+        actions.pointer_action.pause(0.2)
+        actions.pointer_action.release()
+        actions.perform()
+
+    def select_minute_on_time_dial(self, dial_locator_id, minutes_header_id, minute, attempts=8):
+        """Drags the minute hand to `minute`, reads the header and corrects the angle by the
+        difference until the header shows the expected minute. One minute is only 6 degrees, so a
+        few pixels of error in the estimated dial centre can land one minute off; the read-back
+        loop makes the selection exact without relying on pixel-perfect geometry."""
+        minute = int(minute)
+        el = self._driver.find_element("id", dial_locator_id)
+        r = el.rect
+        cx, cy = r["x"] + r["width"] / 2, r["y"] + r["width"] / 2
+        radius = r["width"] * 0.33
+
+        def point(degrees):
+            angle = math.radians(degrees)
+            return int(cx + radius * math.sin(angle)), int(cy - radius * math.cos(angle))
+
+        degrees = minute * 6
+        actual = None
+        for attempt in range(1, int(attempts) + 1):
+            self._drag_dial_to(point, degrees)
+            time.sleep(0.3)
+            actual = int(self._driver.find_element("id", minutes_header_id).text)
+            logger.info(f"minute attempt {attempt}: dragged to {degrees:.1f} deg -> header shows {actual:02d}")
+            if actual == minute:
+                return
+            diff = (minute - actual + 30) % 60 - 30   # shortest way round the dial, -30..29 minutes
+            degrees += diff * 3                       # half-minute steps so the correction cannot overshoot
+        raise AssertionError(f"Could not select minute {minute:02d} on the dial (header shows {actual:02d})")
 
     # ------------------------------------------------------------------ dates
     def get_device_datetime(self):
@@ -75,6 +126,25 @@ class MobileHelper:
     def get_default_reminder_datetime(self):
         """The app's default reminder: device time + 1 hour, minutes set to 00."""
         return (self.get_device_datetime() + datetime.timedelta(hours=1)).replace(minute=0, second=0)
+
+    def get_next_reminder_slot(self, lead_seconds=90):
+        """Returns the first full minute (seconds = 00) that is at least `lead_seconds` after the device time.
+        e.g. 10:00:20 + 90 s -> 10:02, 10:00:40 + 90 s -> 10:03 (the reminder can only be set to whole minutes,
+        and the lead time leaves room for the ~20-30 s it takes to fill in the form)."""
+        target = self.get_device_datetime() + datetime.timedelta(seconds=int(lead_seconds))
+        if target.second or target.microsecond:
+            target = target.replace(second=0, microsecond=0) + datetime.timedelta(minutes=1)
+        return target
+
+    def get_seconds_until(self, date, grace_seconds=0):
+        """Seconds from now (device clock) until `date` + `grace_seconds`; at least 1."""
+        remaining = (date - self.get_device_datetime()).total_seconds() + int(grace_seconds)
+        return max(1, int(remaining))
+
+    def get_time_parts(self, date):
+        """Splits a datetime into 12-hour picker values as strings: ('4', '7', 'PM').
+        Strings (not ints) because they are compared with the text shown in the picker header."""
+        return str(date.hour % 12 or 12), str(date.minute), "PM" if date.hour >= 12 else "AM"
 
     def build_reminder_texts(self, date, hour=None, minute=None, ampm=None):
         """Builds the strings the app shows for a reminder (12-hour device format).

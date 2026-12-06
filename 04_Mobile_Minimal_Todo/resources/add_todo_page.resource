@@ -50,6 +50,20 @@ Create Todo With Reminder
     Verify Todo Card Reminder Is    ${title}    ${expected}[card]
     RETURN    ${expected}
 
+Create Todo With Reminder Today
+    [Documentation]    Precondition helper: creates a todo with a reminder today at `reminder_time` (a datetime)
+    ...                and verifies the Summary and the card show that time.
+    [Arguments]    ${title}    ${reminder_time}
+    ${hour}    ${minute}    ${ampm}=    Get Time Parts    ${reminder_time}
+    ${expected}=    Build Reminder Texts    ${reminder_time}
+    Tap Add Todo Button
+    Enter Todo Title    ${title}
+    Toggle Remind Me Switch
+    Set Time In Time Picker    ${hour}    ${minute}    ${ampm}
+    Verify Reminder Summary Is    ${expected}[summary]
+    Tap Save Todo Button
+    Verify Todo Card Reminder Is    ${title}    ${expected}[card]
+
 # ---------------------------------------------------------------- Screen
 Verify Add Todo Screen Is Loaded
     [Documentation]    Confirms the Add/Edit Todo screen is displayed.
@@ -208,7 +222,9 @@ Set Time In Time Picker
     Sleep    0.5s    # wait for the dialog open animation; taps on the dial during it are ignored
     ${expected_minute}=    Evaluate    f"{int(${minute}):02d}"
     Wait Until Keyword Succeeds    3x    0.3s    Select Value On Time Dial    ${TIME_PICKER_HOURS}      ${hour}      hour
-    Wait Until Keyword Succeeds    3x    0.3s    Select Value On Time Dial    ${TIME_PICKER_MINUTES}    ${minute}    minute
+    Click Element    ${TIME_PICKER_MINUTES}
+    Sleep    0.3s    # dial switch animation
+    Select Minute On Time Dial    ${TIME_PICKER_DIAL_ID}    ${APP_PACKAGE}:id/minutes    ${minute}
     ${current_ampm}=    Get Text    ${TIME_PICKER_AMPM_LABEL}
     IF    '${current_ampm}' != '${ampm}'    Click Element    ${TIME_PICKER_AMPM_BTN}
     Element Text Should Be    ${TIME_PICKER_HOURS}         ${hour}
