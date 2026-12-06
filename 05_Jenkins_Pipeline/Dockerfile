@@ -24,10 +24,13 @@ COPY testscript/ testscript/
 COPY robot-ci.args .
 # Change per build (e.g. BUILD_NUMBER) so tests always re-run instead of using cache
 ARG CACHE_BUST=0
+# Optional tag to run only some tests (q1, q2, q3); empty = all
+ARG INCLUDE_TAG=
 # robot exits with the number of failed tests; keep the build going and save the code
 RUN echo "run ${CACHE_BUST}" && mkdir -p /results \
  && set +e; \
-    robot --argumentfile robot-ci.args --outputdir /results --xunit xunit.xml testscript; \
+    robot --argumentfile robot-ci.args --outputdir /results --xunit xunit.xml \
+          ${INCLUDE_TAG:+--include "$INCLUDE_TAG"} testscript; \
     echo $? > /results/robot_rc.txt; \
     exit 0
 

@@ -1,4 +1,5 @@
 *** Settings ***
+Test Tags       q2
 Documentation     Q2: Login tests for http://the-internet.herokuapp.com/login
 Library           SeleniumLibrary
 Test Setup        Open Login Page

@@ -7,6 +7,10 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        string(name: 'INCLUDE_TAG', defaultValue: '', description: 'Run only tests with this tag, e.g. q1, q2, q3 (empty = all)')
+    }
+
     environment {
         GIT_REPO   = 'https://github.com/panpradap001/Test-Automation-Assignment.git'
         GIT_BRANCH = 'master'
@@ -30,6 +34,7 @@ pipeline {
                             --target robot_report \
                             --output type=local,dest=../results \
                             --build-arg CACHE_BUST=${env.BUILD_NUMBER} \
+                            --build-arg INCLUDE_TAG='${params.INCLUDE_TAG?.trim() ?: ''}' \
                             .
                     """
                 }

@@ -1,170 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.12.4 on win32)" generated="2026-12-06T14:15:36.833337" rpa="false" schemaversion="5">
-<suite id="s1" name="Testscript" source="C:\Users\Parn\Test-Automation-Assignment\01_Duplicate_Items\testscript">
-<suite id="s1-s1" name="Case1" source="C:\Users\Parn\Test-Automation-Assignment\01_Duplicate_Items\testscript\case1.robot">
-<test id="s1-s1-t1" name="Find Duplicate Items From List A And List B" line="21">
-<kw name="Find Duplicate Items">
+<robot generator="Robot 7.4.2 (Python 3.12.4 on win32)" generated="2026-12-06T22:49:51.921549" rpa="false" schemaversion="5">
+<suite id="s1" name="Case1" source="C:\Users\Parn\Test-Automation-Assignment\01_Duplicate_Items\testscript\case1.robot">
+<test id="s1-t1" name="Find Duplicates And Append To New List" line="6">
 <kw name="Create List" owner="BuiltIn">
-<msg time="2026-12-06T14:15:36.901969" level="INFO">${duplicates} = []</msg>
-<var>${duplicates}</var>
+<msg time="2026-12-06T22:49:52.014476" level="INFO">${list_a} = [1, 2, 3, 5, 6, 8, 9]</msg>
+<var>${list_a}</var>
+<arg>${1}</arg>
+<arg>${2}</arg>
+<arg>${3}</arg>
+<arg>${5}</arg>
+<arg>${6}</arg>
+<arg>${8}</arg>
+<arg>${9}</arg>
 <doc>Returns a list containing given items.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.900939" elapsed="0.001030"/>
+<status status="PASS" start="2026-12-06T22:49:52.012447" elapsed="0.002029"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-06T22:49:52.015472" level="INFO">${list_b} = [3, 2, 1, 5, 6, 0]</msg>
+<var>${list_b}</var>
+<arg>${3}</arg>
+<arg>${2}</arg>
+<arg>${1}</arg>
+<arg>${5}</arg>
+<arg>${6}</arg>
+<arg>${0}</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-12-06T22:49:52.014476" elapsed="0.000996"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-06T22:49:52.015472" level="INFO">${new_list} = []</msg>
+<var>${new_list}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.000000"/>
 </kw>
 <for flavor="IN">
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.001019"/>
 </kw>
-<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.001019"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.001019"/>
 </if>
 <var name="${item}">1</var>
-<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.000548"/>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.001019"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.016491" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.016491" elapsed="0.000000"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.016491" elapsed="0.000000"/>
 </if>
 <var name="${item}">2</var>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.016491" elapsed="0.000000"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+<status status="PASS" start="2026-12-06T22:49:52.017586" elapsed="0.000957"/>
 </kw>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+<status status="PASS" start="2026-12-06T22:49:52.017586" elapsed="0.000957"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+<status status="PASS" start="2026-12-06T22:49:52.017586" elapsed="0.000957"/>
 </if>
 <var name="${item}">3</var>
-<status status="PASS" start="2026-12-06T14:15:36.902517" elapsed="0.001012"/>
+<status status="PASS" start="2026-12-06T22:49:52.016491" elapsed="0.002052"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.000000"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.000000"/>
 </if>
 <var name="${item}">5</var>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.018543" elapsed="0.000586"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.001077"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.001077"/>
 </if>
 <var name="${item}">6</var>
-<status status="PASS" start="2026-12-06T14:15:36.903529" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.019129" elapsed="0.001077"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </kw>
-<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </if>
 <var name="${item}">8</var>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </iter>
 <iter>
 <if>
 <branch type="IF" condition="$item in $list_b">
 <kw name="Append To List" owner="Collections">
-<arg>${duplicates}</arg>
+<arg>${new_list}</arg>
 <arg>${item}</arg>
 <doc>Adds ``values`` to the end of ``list``.</doc>
-<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </kw>
-<status status="NOT RUN" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </branch>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </if>
 <var name="${item}">9</var>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.000000"/>
 </iter>
 <var>${item}</var>
 <value>@{list_a}</value>
-<status status="PASS" start="2026-12-06T14:15:36.901969" elapsed="0.002559"/>
+<status status="PASS" start="2026-12-06T22:49:52.015472" elapsed="0.004734"/>
 </for>
-<return>
-<value>${duplicates}</value>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
-</return>
-<msg time="2026-12-06T14:15:36.904528" level="INFO">${duplicates} = [1, 2, 3, 5, 6]</msg>
-<var>${duplicates}</var>
-<arg>${LIST_A}</arg>
-<arg>${LIST_B}</arg>
-<doc>Returns a new list with every item of list A that also exists in list B.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.899704" elapsed="0.004824"/>
-</kw>
 <kw name="Log To Console" owner="BuiltIn">
-<arg>\nDuplicate items: ${duplicates}</arg>
+<arg>${new_list}</arg>
 <doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-06T22:49:52.020206" elapsed="0.001001"/>
 </kw>
-<kw name="Lists Should Be Equal" owner="Collections">
-<arg>${duplicates}</arg>
-<arg>${EXPECTED}</arg>
-<doc>Fails if given lists are unequal.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.904528" elapsed="0.000998"/>
-</kw>
-<status status="PASS" start="2026-12-06T14:15:36.899704" elapsed="0.005822"/>
+<tag>q1</tag>
+<status status="PASS" start="2026-12-06T22:49:52.009920" elapsed="0.011287"/>
 </test>
-<doc>Q1: Check duplicate items from List A and List B and append them to a new list.</doc>
-<status status="PASS" start="2026-12-06T14:15:36.888141" elapsed="0.017385"/>
-</suite>
-<status status="PASS" start="2026-12-06T14:15:36.835356" elapsed="0.070170"/>
+<status status="PASS" start="2026-12-06T22:49:51.923076" elapsed="0.098131"/>
 </suite>
 <statistics>
 <total>
 <stat pass="1" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
+<stat pass="1" fail="0" skip="0">q1</stat>
 </tag>
 <suite>
-<stat name="Testscript" id="s1" pass="1" fail="0" skip="0">Testscript</stat>
-<stat name="Case1" id="s1-s1" pass="1" fail="0" skip="0">Testscript.Case1</stat>
+<stat name="Case1" id="s1" pass="1" fail="0" skip="0">Case1</stat>
 </suite>
 </statistics>
 <errors>

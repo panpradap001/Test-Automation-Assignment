@@ -1,4 +1,5 @@
 *** Settings ***
+Test Tags       q3
 Library         RequestsLibrary
 Library         Collections
 

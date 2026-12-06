@@ -41,7 +41,16 @@ cd 05_Jenkins_Pipeline
 docker compose up -d --build
 ```
 
-ใน Jenkins เปิด job **robot-tests** แล้วกด **Build Now** ดูผลได้ที่เมนู **Robot Results** ของแต่ละ build
+ใน Jenkins เปิด job **robot-tests** แล้วกด **Build with Parameters** ดูผลได้ที่เมนู **Robot Results** ของแต่ละ build
+
+### เลือกรันตาม tag
+
+แต่ละไฟล์เทสมี tag ตามข้อ (`Test Tags`): `q1`, `q2`, `q3`
+
+- Jenkins: ใส่ tag ในช่อง **INCLUDE_TAG** (เว้นว่าง = รันทั้งหมด)
+- ในเครื่อง: `./run-local.sh q2`
+
+> ครั้งแรกหลังเพิ่ม `parameters` ใน Jenkinsfile ปุ่มจะยังเป็น **Build Now** ให้กด 1 ครั้งก่อน แล้วจะเปลี่ยนเป็น **Build with Parameters**
 
 > ไฟล์ใน `testscript/` เป็นสำเนาจากโฟลเดอร์ข้อ 1, 2, 3 ถ้าแก้เทสต้นฉบับ ให้ก๊อปมาทับที่นี่ด้วย
 
