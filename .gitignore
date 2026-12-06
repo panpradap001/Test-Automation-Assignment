@@ -17,3 +17,7 @@ __pycache__/
 !**/results/log.html
 !**/results/report.html
 selenium-screenshot-*.png
+
+# Personal READMEs (kept locally only)
+/README.md
+05_Jenkins_Pipeline/README.md
