@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "ca3b8b02-f34f-444d-8bac-44a0b7cc2242",
+    "name": "Panpradap_Postman_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42555305"
+  },
+  "item": [
+    {
+      "name": "Find pet by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pet/:petId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pet",
+            ":petId"
+          ],
+          "variable": [
+            {
+              "key": "petId",
+              "value": "20261206"
+            }
+          ]
+        },
+        "description": "Returns a single pet by ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Find purchase order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/store/order/:orderId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "store",
+            "order",
+            ":orderId"
+          ],
+          "variable": [
+            {
+              "key": "orderId",
+              "value": "7"
+            }
+          ]
+        },
+        "description": "Find purchase order by ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Create user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 20261206,\n  \"username\": \"qa_tester01\",\n  \"firstName\": \"Somchai\",\n  \"lastName\": \"Jaidee\",\n  \"email\": \"qa_tester01@example.com\",\n  \"password\": \"Test@1234\",\n  \"phone\": \"0812345678\",\n  \"userStatus\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user"
+          ]
+        },
+        "description": "Create a new user."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://petstore.swagger.io/v2"
+    }
+  ]
+}
