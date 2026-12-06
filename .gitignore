@@ -1,9 +1,6 @@
 .vscode/ 
 
-# Personal interview notes (local only)
-**/INTERVIEW_NOTES.md
-
-# Test documentation kept local only
+# Local documentation
 04_Mobile_Minimal_Todo/*.md
 __pycache__/
 *.pyc
