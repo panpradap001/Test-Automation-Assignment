@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.4 on win32)" generated="2026-12-06T14:16:10.138414" rpa="false" schemaversion="5">
+<suite id="s1" name="Testscript" source="C:\Users\Parn\Test-Automation-Assignment\02_Web_Login_Automation\testscript">
+<suite id="s1-s1" name="Case2" source="C:\Users\Parn\Test-Automation-Assignment\02_Web_Login_Automation\testscript\case2.robot">
+<test id="s1-s1-t1" name="Login Success" line="45">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:10.623258" level="INFO">Opening browser 'chrome' to base url 'http://the-internet.herokuapp.com/login'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>options=${BROWSER_OPTIONS}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-06T14:16:10.622798" elapsed="3.967425"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.591227" elapsed="0.029282"/>
+</kw>
+<kw name="Login Page Should Be Shown">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_HEADER}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.620509" elapsed="0.036089"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:14.665648" level="INFO">Current location contains 'the-internet.herokuapp.com/login'.</msg>
+<arg>the-internet.herokuapp.com/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.656598" elapsed="0.010055"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:14.620509" elapsed="0.046144"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:10.621789" elapsed="4.044864"/>
+</kw>
+<kw name="Login With">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:14.667651" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>${INPUT_USERNAME}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.667651" elapsed="0.125806"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:14.793457" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-06T14:16:14.830638" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${INPUT_PASSWORD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.793457" elapsed="0.107284"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:14.901771" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>${BTN_LOGIN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:14.901249" elapsed="0.911314"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-12-06T14:16:14.666653" elapsed="1.146928"/>
+</kw>
+<kw name="Flash Message Should Contain">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${FLASH_MESSAGE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:15.814578" elapsed="0.018572"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:15.849362" level="INFO">Element 'id=flash' contains text 'You logged into a secure area!'.</msg>
+<arg>${FLASH_MESSAGE}</arg>
+<arg>${expected}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:15.833150" elapsed="0.016212"/>
+</kw>
+<arg>You logged into a secure area!</arg>
+<status status="PASS" start="2026-12-06T14:16:15.813581" elapsed="0.035781"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:15.850365" level="INFO">Clicking element 'css=a[href='/logout']'.</msg>
+<arg>${BTN_LOGOUT}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:15.849362" elapsed="0.690932"/>
+</kw>
+<kw name="Login Page Should Be Shown">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_HEADER}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:16.541803" elapsed="0.019926"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:16.568832" level="INFO">Current location contains 'the-internet.herokuapp.com/login'.</msg>
+<arg>the-internet.herokuapp.com/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:16.561729" elapsed="0.007103"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:16.540294" elapsed="0.028538"/>
+</kw>
+<kw name="Flash Message Should Contain">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${FLASH_MESSAGE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:16.568832" elapsed="0.014196"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:16.598344" level="INFO">Element 'id=flash' contains text 'You logged out of the secure area!'.</msg>
+<arg>${FLASH_MESSAGE}</arg>
+<arg>${expected}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:16.583028" elapsed="0.015316"/>
+</kw>
+<arg>You logged out of the secure area!</arg>
+<status status="PASS" start="2026-12-06T14:16:16.568832" elapsed="0.029512"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-06T14:16:16.598344" elapsed="2.184824"/>
+</kw>
+<doc>Users can login with a correct username and password, then logout back to the Login page.</doc>
+<status status="PASS" start="2026-12-06T14:16:10.620283" elapsed="8.162885"/>
+</test>
+<test id="s1-s1-t2" name="Login Failed - Password Incorrect" line="53">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:18.785174" level="INFO">Opening browser 'chrome' to base url 'http://the-internet.herokuapp.com/login'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>options=${BROWSER_OPTIONS}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-06T14:16:18.785174" elapsed="3.859467"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.644641" elapsed="0.027316"/>
+</kw>
+<kw name="Login Page Should Be Shown">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_HEADER}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.673590" elapsed="0.029260"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:22.708844" level="INFO">Current location contains 'the-internet.herokuapp.com/login'.</msg>
+<arg>the-internet.herokuapp.com/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.702850" elapsed="0.005994"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:22.672972" elapsed="0.035872"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:18.785174" elapsed="3.923670"/>
+</kw>
+<kw name="Login With">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:22.709859" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>${INPUT_USERNAME}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.709859" elapsed="0.095917"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:22.807214" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-06T14:16:22.845611" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${INPUT_PASSWORD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.805776" elapsed="0.085326"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:22.892106" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>${BTN_LOGIN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:22.891102" elapsed="0.685792"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${WRONG_PASSWORD}</arg>
+<status status="PASS" start="2026-12-06T14:16:22.708844" elapsed="0.868050"/>
+</kw>
+<kw name="Flash Message Should Contain">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${FLASH_MESSAGE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:23.577898" elapsed="0.017822"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:23.613197" level="INFO">Element 'id=flash' contains text 'Your password is invalid!'.</msg>
+<arg>${FLASH_MESSAGE}</arg>
+<arg>${expected}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:23.595720" elapsed="0.017477"/>
+</kw>
+<arg>Your password is invalid!</arg>
+<status status="PASS" start="2026-12-06T14:16:23.576894" elapsed="0.036303"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-06T14:16:23.613197" elapsed="2.157251"/>
+</kw>
+<doc>Login fails when the username is correct but the password is wrong.</doc>
+<status status="PASS" start="2026-12-06T14:16:18.784175" elapsed="6.986273"/>
+</test>
+<test id="s1-s1-t3" name="Login Failed - Username Not Found" line="58">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:25.773480" level="INFO">Opening browser 'chrome' to base url 'http://the-internet.herokuapp.com/login'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>options=${BROWSER_OPTIONS}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-06T14:16:25.772995" elapsed="3.702064"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.476071" elapsed="0.034455"/>
+</kw>
+<kw name="Login Page Should Be Shown">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_HEADER}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.512140" elapsed="0.036735"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:29.559490" level="INFO">Current location contains 'the-internet.herokuapp.com/login'.</msg>
+<arg>the-internet.herokuapp.com/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.549875" elapsed="0.009615"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:29.510526" elapsed="0.049879"/>
+</kw>
+<status status="PASS" start="2026-12-06T14:16:25.771979" elapsed="3.788426"/>
+</kw>
+<kw name="Login With">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:29.562029" level="INFO">Typing text 'tomholland' into text field 'id=username'.</msg>
+<arg>${INPUT_USERNAME}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.560405" elapsed="0.109868"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:29.670273" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-06T14:16:29.711287" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${INPUT_PASSWORD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.670273" elapsed="0.089662"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:29.759935" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>${BTN_LOGIN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T14:16:29.759935" elapsed="0.688532"/>
+</kw>
+<arg>${UNKNOWN_USERNAME}</arg>
+<arg>${WRONG_PASSWORD}</arg>
+<status status="PASS" start="2026-12-06T14:16:29.560405" elapsed="0.888062"/>
+</kw>
+<kw name="Flash Message Should Contain">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${FLASH_MESSAGE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T14:16:30.449470" elapsed="0.018973"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-06T14:16:30.486013" level="INFO">Element 'id=flash' contains text 'Your username is invalid!'.</msg>
+<arg>${FLASH_MESSAGE}</arg>
+<arg>${expected}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-06T14:16:30.468443" elapsed="0.017570"/>
+</kw>
+<arg>Your username is invalid!</arg>
+<status status="PASS" start="2026-12-06T14:16:30.448467" elapsed="0.037546"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-06T14:16:30.486013" elapsed="2.224807"/>
+</kw>
+<doc>Login fails when the username does not exist.</doc>
+<status status="PASS" start="2026-12-06T14:16:25.770448" elapsed="6.940372"/>
+</test>
+<doc>Q2: Login tests for http://the-internet.herokuapp.com/login</doc>
+<status status="PASS" start="2026-12-06T14:16:10.194163" elapsed="22.518178"/>
+</suite>
+<status status="PASS" start="2026-12-06T14:16:10.140431" elapsed="22.572930"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testscript" id="s1" pass="3" fail="0" skip="0">Testscript</stat>
+<stat name="Case2" id="s1-s1" pass="3" fail="0" skip="0">Testscript.Case2</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
